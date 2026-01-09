@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>MediaVault • Filmes & Séries</title>
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/films.css" />
+</head>
+<body class="theme-films">
+  <a class="skip" href="#main">Pular para conteúdo</a>
+
+  <header class="pagebar">
+    <div class="pagebar-left">
+  <a class="btn btn-ghost btn-pill btn-home" href="./index.html" title="Início"><span class="ico float pop">🏠</span><span class="label">Início</span></a>
+  <div class="title">
+    <h1>🎬 Filmes & Séries</h1>
+    <p>Biblioteca • Coleções • Gráficos • Detalhes</p>
+  </div>
+</div>
+    <div class="pagebar-actions">
+  <button id="btnAdd" class="btn btn-primary-red btn-pill" type="button" title="Adicionar"><span class="ico float pop">➕</span><span class="label">Adicionar</span></button>
+  <button id="btnViewLibrary" class="btn  btn-pill" type="button" title="Biblioteca"><span class="ico float pop">📚</span><span class="label">Biblioteca</span></button>
+  <button id="btnViewCollections" class="btn  btn-pill" type="button" title="Coleções"><span class="ico float pop">🗂️</span><span class="label">Coleções</span></button>
+  <button id="btnViewAnalytics" class="btn  btn-pill" type="button" title="Gráficos"><span class="ico float pop">📊</span><span class="label">Gráficos</span></button>
+  <button id="btnDetails" class="btn  btn-pill btn-details" type="button" title="Detalhes"><span class="ico float pop">🧾</span><span class="label">Detalhes</span></button>
+  <button id="btnExport" class="btn  btn-pill btn-export" type="button" title="Exportar"><span class="ico float pop">📤</span><span class="label">Exportar</span></button>
+  <label class="btn btn-ghost btn-pill btn-import" for="importFile" title="Importar"><span class="ico float pop">📥</span><span class="label">Importar</span></label>
+  <input id="importFile" type="file" accept="application/json" hidden />
+</div>
+  </header>
+
+  <main id="main" class="page">
+    <section id="viewLibrary" class="view">
+      <section class="toolbar" aria-label="Ferramentas">
+        <div class="search">
+          <input id="q" type="search" placeholder="🔎 Buscar por nome, descrição, opinião..." autocomplete="off" />
+        </div>
+        <div class="filters">
+          <label>
+            <span>🎞️ Tipo</span>
+            <select id="mediaTypeFilter">
+              <option value="all" selected>Todos</option>
+              <option value="film">Filmes</option>
+              <option value="series">Séries</option>
+            </select>
+          </label>
+          <label>
+            <span>🏷️ Gênero</span>
+            <input id="genreFilter" type="text" placeholder="Ex.: Ação" list="genresList" />
+            <datalist id="genresList"></datalist>
+          </label>
+          <label>
+            <span>🧷 Coleção</span>
+            <select id="collectionFilter">
+              <option value="all" selected>Todas</option>
+              <option value="top10">Top 10 ⭐</option>
+              <option value="rewatch">Reassistir 🔁</option>
+            </select>
+          </label>
+          <label>
+            <span>↕️ Ordenar</span>
+            <select id="sort">
+              <option value="date_desc">Data (mais recente)</option>
+              <option value="date_asc">Data (mais antigo)</option>
+              <option value="rating_desc">Nota (maior)</option>
+              <option value="rating_asc">Nota (menor)</option>
+              <option value="title_asc">Título (A→Z)</option>
+              <option value="title_desc">Título (Z→A)</option>
+            </select>
+          </label>
+          <label>
+            <span>⭐ Nota mínima</span>
+            <input id="minRating" type="number" min="1" max="10" step="1" value="1" />
+          </label>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Resumo">
+        <div class="stat"><strong id="statCount">0</strong><span>🎬 itens</span></div>
+        <div class="stat"><strong id="statAvg">–</strong><span>⭐ média</span></div>
+        <div class="stat"><strong id="statLast">–</strong><span>🕒 último visto</span></div>
+      </section>
+
+      <section class="grid" id="grid" aria-label="Lista"></section>
+
+      <section class="empty" id="empty" hidden>
+        <h2>Nenhum item ainda 😅</h2>
+        <p>Clique em <strong>Adicionar</strong> para registrar seu primeiro filme/série.</p>
+      </section>
+    </section>
+
+    <section id="viewCollections" class="view" hidden>
+      <section class="collections" aria-label="Coleções">
+        <div class="collection-block">
+          <h2>⭐ Top 10</h2>
+          <p class="muted">Marcados como Top 10.</p>
+          <div class="grid" id="gridTop10"></div>
+        </div>
+        <div class="collection-block">
+          <h2>🔁 Reassistir</h2>
+          <p class="muted">Marcados para reassistir.</p>
+          <div class="grid" id="gridRewatch"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="viewAnalytics" class="view" hidden>
+      <section class="analytics" aria-label="Gráficos">
+        <div class="chart-card">
+          <h2>📈 Notas ao longo do tempo</h2>
+          <canvas id="chartRatings" width="1100" height="340"></canvas>
+        </div>
+        <div class="chart-card">
+          <h2>🏷️ Top gêneros</h2>
+          <canvas id="chartGenres" width="1100" height="340"></canvas>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="modal" class="modal" aria-label="Adicionar/Editar">
+    <form method="dialog" id="form" class="modal-card">
+      <header class="modal-head">
+        <h2 id="modalTitle">Adicionar</h2>
+        <button class="icon-btn" type="button" id="btnClose" aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <div class="columns">
+          <div class="field">
+            <label for="mediaType">Tipo *</label>
+            <select id="mediaType" name="mediaType" required>
+              <option value="film" selected>Filme</option>
+              <option value="series">Série</option>
+            </select>
+          </div>
+          <div class="field" id="seasonsWrap" hidden>
+            <label for="seasons">Temporadas *</label>
+            <input id="seasons" name="seasons" type="number" min="1" max="99" step="1" value="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="image">Imagem (capa)</label>
+          <input id="image" name="image" type="file" accept="image/*" />
+          <small>As capas são normalizadas para o molde 2:3 (600×900).</small>
+        </div>
+
+        <div class="columns">
+          <div class="field">
+            <label for="title">Nome *</label>
+            <input id="title" name="title" type="text" maxlength="80" required />
+          </div>
+          <div class="field">
+            <label for="rating">Nota (1 a 10) *</label>
+            <input id="rating" name="rating" type="number" min="1" max="10" step="1" required />
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="field">
+            <label for="date">Data que viu *</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="where">Onde</label>
+            <input id="where" name="where" type="text" maxlength="60" placeholder="Ex.: Em casa, cinema..." />
+          </div>
+        </div>
+
+        <div class="columns">
+          <div class="field">
+            <label for="when">Quando</label>
+            <input id="when" name="when" type="text" maxlength="60" placeholder="Ex.: Noite de sábado..." />
+          </div>
+          <div class="field">
+            <label for="collection">Coleção</label>
+            <select id="collection" name="collection">
+              <option value="none" selected>Nenhuma</option>
+              <option value="top10">Top 10</option>
+              <option value="rewatch">Reassistir</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="genres">Gêneros/Tags</label>
+          <input id="genres" name="genres" type="text" maxlength="140" placeholder="Ex.: Ação, Drama, Sci-fi" />
+          <small>Separe por vírgula.</small>
+        </div>
+
+        <div class="field">
+          <label for="desc">Descrição</label>
+          <textarea id="desc" name="desc" rows="3" maxlength="400"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="opinion">Opinião</label>
+          <textarea id="opinion" name="opinion" rows="4" maxlength="800"></textarea>
+        </div>
+
+        <input type="hidden" id="id" name="id" />
+      </div>
+
+      <footer class="modal-foot">
+        <button class="btn btn-ghost" type="button" id="btnDelete" hidden title="Excluir"><span class="ico wiggle">🗑️</span><span class="label">Excluir</span></button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" type="button" id="btnCancel" title="Cancelar"><span class="ico pop">↩️</span><span class="label">Cancelar</span></button>
+        <button class="btn btn-primary-red" type="submit" id="btnSave" title="Salvar"><span class="ico pop">💾</span><span class="label">Salvar</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="./assets/js/utils.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/films.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+body.theme-details{ --field-accent: rgba(120,203,255,0.72); --field-border: rgba(120,203,255,0.22);} 
+body.theme-details{background: radial-gradient(900px 560px at 50% 0%, rgba(255,255,255,0.08), transparent 60%), var(--bg)}
+.details-wrap{border:1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05); border-radius: 14px; box-shadow: var(--glow); padding: 14px; display:grid; grid-template-columns: 280px 1fr; gap: 14px; position:relative; overflow:hidden}
+.details-wrap::before{content:''; position:absolute; inset:0; pointer-events:none; background: radial-gradient(600px 320px at 20% 10%, rgba(229,9,20,0.10), transparent 60%), radial-gradient(600px 320px at 80% 0%, rgba(52,199,89,0.08), transparent 60%); opacity:.95}
+.details-wrap > *{position:relative; z-index:1}
+.details-wrap .posterbox{border-radius: 12px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); box-shadow: 0 18px 60px rgba(0,0,0,0.55)}
+.details-wrap .posterbox img{width:100%; height:auto; display:block; aspect-ratio: 2/3; object-fit: cover}
+.details-wrap h2{margin: 0 0 8px; font-size: 22px}
+.details-wrap p{margin: 10px 0; color: rgba(233,233,240,0.82); line-height:1.45}
+.details-wrap .meta{display:flex; gap:10px; flex-wrap:wrap; margin: 8px 0 12px}
+.details-wrap .section{margin-top: 10px; padding: 12px; border-radius: 12px; border:1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04)}
+.details-wrap .section h3{margin:0 0 8px; font-size: 14px; letter-spacing:.2px; color: rgba(233,233,240,0.92)}
+.details-wrap .section p{margin:0; color: rgba(233,233,240,0.78)}
+.chart-row{margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap}
+@media (max-width: 820px){.details-wrap{grid-template-columns: 1fr}}

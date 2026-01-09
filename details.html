@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>MediaVault • Detalhes</title>
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/details.css" />
+</head>
+<body class="theme-details">
+  <a class="skip" href="#main">Pular para conteúdo</a>
+
+  <header class="pagebar">
+    <div class="pagebar-left">
+      <a class="btn btn-ghost btn-pill" id="btnBack" href="./index.html" title="Voltar"><span class="ico float pop">⬅️</span><span class="label">Voltar</span></a>
+      <div class="title">
+        <h1 id="pageTitle">🧾 Detalhes</h1>
+        <p id="pageSubtitle">—</p>
+      </div>
+    </div>
+
+    <div class="pagebar-actions">
+      <button id="btnToggleTop" class="btn  btn-pill" type="button" title="Top 10"><span class="ico float pop">⭐</span><span class="label">Top 10</span></button>
+      <button id="btnToggleAlt" class="btn  btn-pill" type="button" title="Lista"><span class="ico float pop">🔁</span><span class="label">Lista</span></button>
+      <button id="btnEdit" class="btn  btn-pill" type="button" title="Editar"><span class="ico float pop">✏️</span><span class="label">Editar</span></button>
+      <button id="btnDelete" class="btn  btn-pill" type="button" title="Excluir"><span class="ico float pop">🗑️</span><span class="label">Excluir</span></button>
+    </div>
+  </header>
+
+  <main id="main" class="page details-page">
+    <section id="detailsContainer" class="details-wrap" aria-label="Detalhes do item"></section>
+
+    <section class="chart-row" aria-label="Atalhos">
+      <a id="btnGoAnalytics" class="btn  btn-pill" href="#" title="Ver gráficos"><span class="ico float spin">📈</span><span class="label">Ver gráficos</span></a>
+      <a id="btnGoLibrary" class="btn  btn-pill" href="#" title="Voltar biblioteca"><span class="ico float spin">🧭</span><span class="label">Voltar biblioteca</span></a>
+    </section>
+  </main>
+
+  <script src="./assets/js/utils.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/details.js"></script>
+</body>
+</html>

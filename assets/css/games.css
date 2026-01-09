@@ -1,0 +1,10 @@
+body.theme-games{
+  --field-accent: rgba(52,199,89,0.78);
+  --field-border: rgba(52,199,89,0.24);
+  --scan-opacity: .16;
+  background: radial-gradient(900px 560px at 15% 0%, rgba(52,199,89,0.16), transparent 58%),
+              radial-gradient(900px 560px at 85% 10%, rgba(52,199,89,0.10), transparent 60%),
+              var(--bg);
+}
+.card:hover{border-color: rgba(52,199,89,0.35)}
+.badge{border-color: rgba(52,199,89,0.35)}

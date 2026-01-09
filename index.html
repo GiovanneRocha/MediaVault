@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>MediaVault • Filmes/Séries & Jogos</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/home.css" />
+</head>
+<body class="theme-home">
+  <a class="skip" href="#main">Pular para conteúdo</a>
+
+  <header class="topbar">
+    <div class="brand" aria-label="MediaVault">
+      <span class="logo" aria-hidden="true">MV</span>
+      <div>
+        <h1 class="glitch" data-text="MediaVault">MediaVault</h1>
+        <p>Seu acervo pessoal com visual futurista.</p>
+      </div>
+    </div>
+
+    <nav class="top-actions" aria-label="Ações">
+      <button id="btnExport" class="btn  btn-pill btn-export" type="button" title="Exportar backup"><span class="ico float pop">📦</span><span class="label">Exportar backup</span></button>
+      <label class="btn btn-ghost btn-pill btn-import" for="importFile" title="Importar backup"><span class="ico float pop">🧩</span><span class="label">Importar backup</span></label>
+      <input id="importFile" type="file" accept="application/json" hidden />
+    </nav>
+  </header>
+
+  <main id="main" class="split-home" aria-label="Escolha uma seção">
+    <section class="split split-films" role="link" tabindex="0" aria-label="Entrar em Filmes e Séries" data-go="films.html">
+      <div class="split-overlay"></div>
+      <div class="split-content">
+        <header class="split-head">
+          <h2 class="glitch" data-text="Filmes & Séries">Filmes & Séries</h2>
+          <div class="kpis">
+            <div class="kpi"><span>🎬 Total</span><strong id="kpiFilms">0</strong></div>
+            <div class="kpi"><span>⭐ Média</span><strong id="kpiFilmsAvg">–</strong></div>
+          </div>
+        </header>
+        <div class="recent" id="recentFilms" aria-label="Itens recentes"></div>
+        <div class="split-actions">
+          <a class="btn btn-primary-red btn-pill" href="./films.html" title="Abrir"><span class="ico float spin">🎬</span><span class="label">Abrir</span></a>
+          <a class="btn  btn-pill" href="./films.html?new=1" title="Adicionar"><span class="ico float spin">➕</span><span class="label">Adicionar</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="split split-games" role="link" tabindex="0" aria-label="Entrar em Jogos" data-go="games.html">
+      <div class="split-overlay"></div>
+      <div class="split-content">
+        <header class="split-head">
+          <h2 class="glitch" data-text="Jogos">Jogos</h2>
+          <div class="kpis">
+            <div class="kpi"><span>🎮 Total</span><strong id="kpiGames">0</strong></div>
+            <div class="kpi"><span>⭐ Média</span><strong id="kpiGamesAvg">–</strong></div>
+          </div>
+        </header>
+        <div class="recent" id="recentGames" aria-label="Itens recentes"></div>
+        <div class="split-actions">
+          <a class="btn btn-primary-green btn-pill" href="./games.html" title="Abrir"><span class="ico float spin">🎮</span><span class="label">Abrir</span></a>
+          <a class="btn  btn-pill" href="./games.html?new=1" title="Adicionar"><span class="ico float spin">➕</span><span class="label">Adicionar</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>✨ Dica: Para PWA/offline cache use servidor local (Live Server / http.server).</small>
+  </footer>
+
+  <script src="./assets/js/utils.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/home.js"></script>
+</body>
+</html>
